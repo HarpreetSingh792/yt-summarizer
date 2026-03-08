@@ -1,14 +1,15 @@
-import "../config/env.js";
+// import "../config/env.js";
 import mongoose from "mongoose";
 
 
-console.log("Mongo URI: ", process.env.MONGO_URI);
-export const connectDB = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
+export const connectDB = () => {
+  console.log("Mongo URI: ", process.env.MONGO_URI);
+  mongoose.connect(process.env.MONGO_URI,{
+    dbName: "ytsummarizer",
+  }).then(() => {
     console.log("MongoDB connected");
-  } catch (error) {
+  }).catch((error) => {
     console.error("MongoDB connection failed:", error);
     process.exit(1);
-  }
+  });
 };

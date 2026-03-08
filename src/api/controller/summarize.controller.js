@@ -1,5 +1,5 @@
 import { JobModel } from "../../models/job.model.js";
-import { addSummaryJob } from "../../queue/jobProducer.js";
+// import { addSummaryJob } from "../../queue/jobProducer.js";
 import extractVideoId from "../../utils/validateURL.js";
 
 export const summarizeVideo = async (req, res) => {
@@ -20,7 +20,7 @@ export const summarizeVideo = async (req, res) => {
     return existing; // return cached summary instantly
   }
 
-  const job = await addSummaryJob({ videoId, language });
+  // const job = await addSummaryJob({ videoId, language });
 
   res.status(202).json({
     jobId: job.id,

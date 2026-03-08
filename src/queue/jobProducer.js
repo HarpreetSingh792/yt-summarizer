@@ -1,9 +1,17 @@
 import { Queue } from "bullmq";
-import { connection } from "./connection.js";
+// import { connection } from "./connection.js";
 import { JobModel } from "../models/job.model.js";
+import IORedis from "ioredis";
 
-export const summaryQueue = new Queue("summaryQueue", {
-    connection,
+
+const connection = new IORedis(process.env.REDIS_URL || {
+    host: process.env.REDIS_HOST,
+    port: Number(process.env.REDIS_PORT),
+    password: process.env.REDIS_PASSWORD,
+    maxRetriesPerRequest: null,
+});
+  export const summaryQueue = new Queue("summaryQueue", {
+    connection
 });
 
 export async function addSummaryJob(data) {

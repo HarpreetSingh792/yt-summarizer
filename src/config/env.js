@@ -9,3 +9,5 @@ if (!process.env.REDIS_URL) {
 if (!process.env.GEMINI_API_KEY) {
   throw new Error("GEMINI_API_KEY is missing");
 }
+
+console.log(process.env.REDIS_URL);

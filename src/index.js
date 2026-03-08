@@ -8,11 +8,10 @@ import rateLimit from "express-rate-limit";
 import { connectDB } from "./config/db.js";
 
 
-console.log("Redis URL: ", process.env.REDIS_URL);
 
 //temp to decline the self signed certificate error
 // TODO: Remove this in production
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+// process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
 export const app = express();
 
@@ -37,7 +36,7 @@ app.use((req, res) => {
 });
 
 // Connect to MongoDB
-connectDB();
+// connectDB();
 // Server
 const PORT = process.env.PORT || 3000;
 server(app, PORT);

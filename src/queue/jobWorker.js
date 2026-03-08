@@ -1,5 +1,4 @@
 import { getTranscript } from "../services/transcript.service.js";
-import { cleanTranscript } from "../services/cleaning.service.js";
 import { summarizeText } from "../services/llm.service.js";
 import { JobModel } from "../models/job.model.js";
 
@@ -20,11 +19,10 @@ export async function processSummaryJob(job) {
       throw new Error("Transcript unavailable or too short");
     }
 
-    // 3️⃣ Clean transcript
-    const cleaned = cleanTranscript(transcript);
+    
 
     // 4️⃣ Summarize (chunking handled in llm.service)
-    const summary = await summarizeText(cleaned, language);
+    const summary = await summarizeText(transcript, language);
 
     // 5️⃣ Save result in MongoDB
     await JobModel.findOneAndUpdate(
